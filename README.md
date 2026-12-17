@@ -1,4 +1,4 @@
-# [TEsparTools, v3.4.2](https://github.com/Vladimir-Trufanov/TEsparTools) 26.03.2026 
+# [TEsparTools, v3.4.3](https://github.com/Vladimir-Trufanov/TEsparTools) 17.12.2026 
 
 Библиотека прикладных классов и функций IDE Arduino (PlatformIO) для ESP. 
 

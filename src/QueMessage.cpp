@@ -3,7 +3,7 @@
  *                          Обеспечить передачу и приём сообщений через очередь 
  *                                                    в задачах и из прерываний
  * 
- * v3.3.0, 09.03.2025                                 Автор:      Труфанов В.Е.
+ * v3.3.1, 17.12.2026                                 Автор:      Труфанов В.Е.
  * Copyright © 2024 tve                               Дата создания: 29.11.2024
 **/
 
@@ -112,7 +112,7 @@ void TQueMessage::fs32StruMess(String Type, int Number, int fmess32, int smess32
 #define sendMess();                                                      \
    if (xQueueSend(tQueue,&taskStruMess,(TickType_t)0) != pdPASS)         \
    {                                                                     \
-      sprintf(tBuffer,FailSend);                                         \ 
+      sprintf(tBuffer,FailSend);                                         \
       inMess=String(tBuffer);                                            \
    }
 // ****************************************************************************
@@ -330,9 +330,11 @@ void TQueMessage::CollectMessage(int t_MessFormat)
    // tfm_FULL,   2 Полный              - 2024-11-29,19:36:18 WARNING-ISR[2] Управление передаётся планировщику
 
    // Чистим буфер сообщения
-   sprintf(tBuffer,""); 
+   // sprintf(tBuffer,""); 
+   memset(tBuffer,'\0',256); 
    // Формируем краткое сообщение
-   sprintf(tMess,""); 
+   // sprintf(tMess,""); 
+   memset(tMess,'\0',256); 
    strcat(tMess, receiveStruMess.Type);
    strcat(tMess, "-");
    strcat(tMess, receiveStruMess.Source);
@@ -348,7 +350,8 @@ void TQueMessage::CollectMessage(int t_MessFormat)
       {
          // Если заказан вывод полных сообщений, то вытаскиваем дату и время  
          ExtractTime();
-         sprintf(tBuffer,""); 
+         // sprintf(tBuffer,""); 
+         memset(tBuffer,'\0',256); 
          strcat(tBuffer,dtime);
          strcat(tBuffer," ");
       }
